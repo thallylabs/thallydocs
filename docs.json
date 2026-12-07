@@ -226,7 +226,8 @@
           "pages": [
             "guides/api-reference-setup",
             "guides/api-playground",
-            "guides/api-troubleshooting"
+            "guides/api-troubleshooting",
+            "api/overview"
           ]
         },
         {
