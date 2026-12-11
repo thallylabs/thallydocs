@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "starterVersion": 3,
+  "starterVersion": 4,
   "repository": "thallylabs/starter",
   "defaultBranch": "main",
   "runtime": {
     "repository": "thallylabs/thally",
-    "commitSha": "79ab77f08b832fc8ee37c6103c64a9c52d48de39",
-    "treeSha": "b0c574508bace2fad15b8f327aedfb2e1a169520"
+    "commitSha": "c4e84f60e6ed3b0351282cee8e5a02ae5219ceca",
+    "treeSha": "49a4890fa24f401f4f03178edf5b8289e3cf4ee3"
   },
   "packages": {
-    "@thallylabs/core": "^0.2.18"
+    "@thallylabs/core": "^0.2.20"
   },
   "ownership": {
     "frameworkSyncEligible": [
@@ -73,5 +73,11 @@
       "tsconfig.json",
       "vitest.config.ts"
     ]
+  },
+  "frameworkDependencies": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "eslint-config-next": "16.4.6"
   }
 }
