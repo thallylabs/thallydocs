@@ -32,7 +32,7 @@ npx --yes @thallylabs/cli@latest
 | `thally mcp` | Démarrer le serveur MCP local sur l'entrée/sortie standard. |
 | `thally agent "INSTRUCTION"` | Rédiger une modification de documentation pour examen. |
 | `thally track add`, `list`, `test`, ou `setup` | Connecter les modifications du référentiel de produit au travail de documentation. |
-| `thally starter update [--apply]` | Prévisualiser ou appliquer une mise à jour de framework compatible. |
+| `thally starter update [--apply] [--require-complete]` | Prévisualiser ou appliquer une mise à jour de framework compatible. |
 
 Exécutez `npx --yes @thallylabs/cli@latest` sans commande pour voir la liste des commandes actuelle. Pour les flux de travail détaillés de l'agent et du suivi, consultez [Rédiger les mises à jour avec l'agent de documentation](/guides/docs-agent)
 et [Transformer les modifications de produit en demandes de tirage de documentation](/guides/thally-track).
@@ -47,6 +47,19 @@ npx --yes @thallylabs/cli@latest starter update --apply
 La première commande prévisualise la mise à jour sans modifier les fichiers. Passez en revue le plan
 et votre arborescence de travail, puis passez `--apply`. Votre contenu créé et
 la configuration ne sont pas modifiés.
+
+Ajoutez `--require-complete` pour exiger les mises à jour du framework et des paquets en une seule passe. Lorsqu'une version inclut des fichiers CI dans la mise à jour, le programme de mise à jour peut rafraîchir les fichiers inchangés et en ajouter de nouveaux. Vos personnalisations arrêtent la mise à jour pour examen.
+
+Si le travail de mise à jour hebdomadaire signale qu'il ne peut pas publier un workflow, exécutez la mise à jour localement depuis une branche propre :
+
+```bash
+npx --yes @thallylabs/cli@latest starter update
+npx --yes @thallylabs/cli@latest starter update --apply --require-complete
+git status --short
+git diff
+```
+
+Examinez les nouveaux fichiers ainsi que les modifications suivies, puis poussez avec un accès en écriture aux workflows. Vérifiez l'exécution CI de la demande d'extraction avant de fusionner.
 
 ### Prévisualiser et générer
 
