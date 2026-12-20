@@ -34,7 +34,7 @@ update after reviewing its plan, run `npm run starter:update -- --apply`.
 | `thally mcp` | Start the local MCP server over standard input/output. |
 | `thally agent "INSTRUCTION"` | Draft a documentation change for review. |
 | `thally track add`, `list`, `test`, or `setup` | Connect product-repository changes to documentation work. |
-| `thally starter update [--apply]` | Preview or apply a compatible framework update. |
+| `thally starter update [--apply] [--require-complete]` | Preview or apply a compatible framework update. |
 
 Run `npx --yes @thallylabs/cli@latest` with no command to see the current command list. For detailed
 agent and tracking workflows, see [Draft updates with the docs agent](/guides/docs-agent)
@@ -49,7 +49,28 @@ npx --yes @thallylabs/cli@latest starter update --apply
 
 The first command previews the update without changing files. Review the plan
 and your working tree, then pass `--apply`. Your authored content and
-configuration are not changed.
+configuration are not changed. Pass `--require-complete` in automated
+workflows to fail when the update cannot be applied in full.
+
+A release may name individual CI files for refresh. The updater checks their
+exact bytes against your recorded starter, including line endings. It can add
+a new file when neither your project nor the previous starter has it. It never
+deletes these files. A local edit, deletion, or name collision stops the
+update and prints a comparison against the pinned release. This check also
+runs when the release is already current and opts into refreshes.
+
+The command exits with code 1 when conflicts or owner file differences remain.
+
+If you maintain custom CI, save your work on a branch. Compare the reported
+paths, including any untracked files. Match the reported files to the reviewed
+target on that branch, run `thally starter update --apply --require-complete`,
+then reapply the changes you want to keep. Review the whole diff and run CI
+before merging. Future updates will flag intentional differences for review
+again.
+
+If a weekly job cannot push workflow changes, use the same command locally
+with the latest CLI. Push the entire change with an account authorized to
+write workflows.
 
 ### Preview and build
 

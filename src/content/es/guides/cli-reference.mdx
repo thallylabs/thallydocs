@@ -31,7 +31,7 @@ Los proyectos nuevos también incluyen `npm run check` y `npm run starter:update
 | `thally mcp` | Inicia el servidor MCP local por entrada y salida estándar. |
 | `thally agent "INSTRUCTION"` | Redacta un cambio de documentación para revisión. |
 | `thally track add`, `list`, `test` o `setup` | Conecta cambios de repositorios de producto con trabajo de documentación. |
-| `thally starter update [--apply]` | Previsualiza o aplica una actualización compatible del framework. |
+| `thally starter update [--apply] [--require-complete]` | Previsualiza o aplica una actualización compatible del framework. |
 
 Ejecuta `npx --yes @thallylabs/cli@latest` sin comando para ver la lista actual de comandos. Para flujos detallados de agentes y seguimiento, consulta [Redacta actualizaciones con el agente de documentación](/es/guides/docs-agent) y [Convierte cambios de producto en pull requests de documentación](/es/guides/thally-track).
 
@@ -42,7 +42,15 @@ npx --yes @thallylabs/cli@latest starter update
 npx --yes @thallylabs/cli@latest starter update --apply
 ```
 
-El primer comando previsualiza la actualización sin cambiar archivos. Revisa el plan y tu árbol de trabajo, y luego pasa `--apply`. Tu contenido y tu configuración originales no cambian.
+El primer comando previsualiza la actualización sin cambiar archivos. Revisa el plan y tu árbol de trabajo, y luego pasa `--apply`. Tu contenido y tu configuración originales no cambian. Pasa `--require-complete` en flujos automatizados para fallar cuando la actualización no se pueda aplicar completamente.
+
+Una publicación puede nombrar archivos CI individuales para actualizar. El actualizador comprueba sus bytes exactos contra el starter registrado, incluyendo saltos de línea. Puede añadir un archivo nuevo cuando ni tu proyecto ni el starter anterior lo tienen. Nunca elimina estos archivos. Una edición local, eliminación o colisión de nombre detiene la actualización e imprime una comparación contra la versión fijada. Esta comprobación también se ejecuta cuando la versión ya es la actual y opta por las actualizaciones.
+
+El comando termina con el código 1 cuando quedan conflictos o diferencias en archivos del propietario.
+
+Si mantienes CI personalizado, guarda tu trabajo en una rama. Compara las rutas indicadas, incluyendo archivos sin seguimiento. Haz coincidir los archivos indicados con el objetivo revisado en esa rama, ejecuta `thally starter update --apply --require-complete`, y luego vuelve a aplicar los cambios que quieras conservar. Revisa todo el diff y ejecuta CI antes de fusionar. Las actualizaciones futuras marcarán las diferencias intencionales para revisión.
+
+Si un trabajo semanal no puede enviar cambios de workflow, usa el mismo comando localmente con la CLI más reciente. Envía el cambio completo con una cuenta autorizada para escribir workflows.
 
 ### Previsualiza y compila
 
