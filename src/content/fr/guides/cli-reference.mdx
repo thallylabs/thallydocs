@@ -32,7 +32,7 @@ npx --yes @thallylabs/cli@latest
 | `thally mcp` | Démarrer le serveur MCP local sur l'entrée/sortie standard. |
 | `thally agent "INSTRUCTION"` | Rédiger une modification de documentation pour examen. |
 | `thally track add`, `list`, `test`, ou `setup` | Connecter les modifications du référentiel de produit au travail de documentation. |
-| `thally starter update [--apply]` | Prévisualiser ou appliquer une mise à jour de framework compatible. |
+| `thally starter update [--apply] [--require-complete]` | Prévisualiser ou appliquer une mise à jour de framework compatible. |
 
 Exécutez `npx --yes @thallylabs/cli@latest` sans commande pour voir la liste des commandes actuelle. Pour les flux de travail détaillés de l'agent et du suivi, consultez [Rédiger les mises à jour avec l'agent de documentation](/guides/docs-agent)
 et [Transformer les modifications de produit en demandes de tirage de documentation](/guides/thally-track).
@@ -46,7 +46,33 @@ npx --yes @thallylabs/cli@latest starter update --apply
 
 La première commande prévisualise la mise à jour sans modifier les fichiers. Passez en revue le plan
 et votre arborescence de travail, puis passez `--apply`. Votre contenu créé et
-la configuration ne sont pas modifiés.
+la configuration ne sont pas modifiés. Passez `--require-complete` dans les
+flux automatisés pour échouer quand la mise à jour ne peut pas être appliquée
+intégralement.
+
+Une publication peut nommer des fichiers CI individuels pour actualisation. Le
+programme de mise à jour vérifie leurs octets exacts par rapport au starter
+enregistré, y compris les fins de ligne. Il peut ajouter un nouveau fichier
+quand ni votre projet ni le starter précédent ne le possèdent. Il ne supprime
+jamais ces fichiers. Une modification locale, une suppression ou un conflit de
+nom arrête la mise à jour et affiche une comparaison avec la version épinglée.
+Cette vérification s'exécute aussi quand la version est déjà à jour et opte
+pour les actualisations.
+
+La commande se termine avec le code 1 quand des conflits ou des différences
+de fichiers propriétaire subsistent.
+
+Si vous maintenez du CI personnalisé, sauvegardez votre travail sur une
+branche. Comparez les chemins signalés, y compris les fichiers non suivis.
+Faites correspondre les fichiers signalés avec la cible révisée sur cette
+branche, exécutez `thally starter update --apply --require-complete`, puis
+réappliquez les modifications que vous souhaitez conserver. Passez en revue
+le diff complet et exécutez le CI avant de fusionner. Les mises à jour
+futures signaleront à nouveau les différences intentionnelles pour examen.
+
+Si un travail hebdomadaire ne peut pas pousser les modifications de workflow,
+utilisez la même commande localement avec la dernière CLI. Poussez le
+changement complet avec un compte autorisé à écrire les workflows.
 
 ### Prévisualiser et générer
 
