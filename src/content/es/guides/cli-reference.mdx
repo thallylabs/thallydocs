@@ -31,7 +31,7 @@ Los proyectos nuevos también incluyen `npm run check` y `npm run starter:update
 | `thally mcp` | Inicia el servidor MCP local por entrada y salida estándar. |
 | `thally agent "INSTRUCTION"` | Redacta un cambio de documentación para revisión. |
 | `thally track add`, `list`, `test` o `setup` | Conecta cambios de repositorios de producto con trabajo de documentación. |
-| `thally starter update [--apply]` | Previsualiza o aplica una actualización compatible del framework. |
+| `thally starter update [--apply] [--require-complete]` | Previsualiza o aplica una actualización compatible del framework. |
 
 Ejecuta `npx --yes @thallylabs/cli@latest` sin comando para ver la lista actual de comandos. Para flujos detallados de agentes y seguimiento, consulta [Redacta actualizaciones con el agente de documentación](/es/guides/docs-agent) y [Convierte cambios de producto en pull requests de documentación](/es/guides/thally-track).
 
@@ -43,6 +43,19 @@ npx --yes @thallylabs/cli@latest starter update --apply
 ```
 
 El primer comando previsualiza la actualización sin cambiar archivos. Revisa el plan y tu árbol de trabajo, y luego pasa `--apply`. Tu contenido y tu configuración originales no cambian.
+
+Añade `--require-complete` para requerir actualizaciones de framework y paquetes en un solo paso. Cuando una versión opta archivos CI en la actualización, el actualizador puede refrescar archivos sin cambios y añadir nuevos. Tus personalizaciones detienen la actualización para revisión.
+
+Si el trabajo de actualización semanal informa que no puede publicar un workflow, ejecuta la actualización localmente desde una rama limpia:
+
+```bash
+npx --yes @thallylabs/cli@latest starter update
+npx --yes @thallylabs/cli@latest starter update --apply --require-complete
+git status --short
+git diff
+```
+
+Revisa archivos nuevos además de cambios en archivos existentes, y luego sube los cambios con acceso de escritura a workflows. Comprueba la ejecución de CI de la solicitud de extracción antes de fusionar.
 
 ### Previsualiza y compila
 

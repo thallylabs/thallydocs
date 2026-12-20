@@ -34,7 +34,7 @@ update after reviewing its plan, run `npm run starter:update -- --apply`.
 | `thally mcp` | Start the local MCP server over standard input/output. |
 | `thally agent "INSTRUCTION"` | Draft a documentation change for review. |
 | `thally track add`, `list`, `test`, or `setup` | Connect product-repository changes to documentation work. |
-| `thally starter update [--apply]` | Preview or apply a compatible framework update. |
+| `thally starter update [--apply] [--require-complete]` | Preview or apply a compatible framework update. |
 
 Run `npx --yes @thallylabs/cli@latest` with no command to see the current command list. For detailed
 agent and tracking workflows, see [Draft updates with the docs agent](/guides/docs-agent)
@@ -50,6 +50,24 @@ npx --yes @thallylabs/cli@latest starter update --apply
 The first command previews the update without changing files. Review the plan
 and your working tree, then pass `--apply`. Your authored content and
 configuration are not changed.
+
+Add `--require-complete` to require both framework and package updates in a
+single pass. When a release opts CI files into the update, the updater can
+refresh unchanged files and add new ones. Your customizations stop the update
+for review.
+
+If the weekly update job reports that it cannot publish a workflow, run the
+update locally from a clean branch:
+
+```bash
+npx --yes @thallylabs/cli@latest starter update
+npx --yes @thallylabs/cli@latest starter update --apply --require-complete
+git status --short
+git diff
+```
+
+Review new files as well as tracked changes, then push with workflow write
+access. Check the pull request's CI run before merging.
 
 ### Preview and build
 
